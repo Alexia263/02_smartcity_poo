@@ -26,9 +26,9 @@ class Vehiculo:
     @kilometros_totales.setter 
     def kilometros_totales(self, nuevos_kilometros: float) -> None:
         """Setter: Valida que el nivel se encuentre siempre en el rango [0.0, 100.0]."""
-        if nuevos_km < self._kilometros_totales:
+        if nuevos_kilometros < self._kilometros_totales:
             raise ValueError("Los kilómetros no pueden disminuir (fraude de odómetro).")
-        self._kilometros_totales = nuevos_km
+        self._kilometros_totales = nuevos_kilometros
 
     def conducir(self, distancia_km: float):
         energia_necesaria = distancia_km * 0.15
@@ -64,7 +64,7 @@ class CocheElectrico(Vehiculo):
         estado_base = super().obtener_estado()
         return f"{estado_base} | Plazas: {self.plazas}"
 
-class PatineteElectrico(vehiculo):
+class PatineteElectrico(Vehiculo):
     """Subclase que representa un patinete electrico"""
     def __init__(self, matricula: str, modelo: str, capacidad_kwh: float, velocidad_maxima_kmh: float = 25.0):
          # 1. Delegamos en la superclase para inicializar los atributos comunes
@@ -74,7 +74,7 @@ class PatineteElectrico(vehiculo):
              raise ValueError("La velocidad máxima legal en ciudad es 25 km/h.")
          self.velocidad_maxima_kmh: float = velocidad_maxima_kmh
              
+def conducir(self, distancia_km: float) -> bool:
 
-    def conducir(self, distancia_km: float) -> bool: 
         consumo = distancia_km * 0.02
-
+        
