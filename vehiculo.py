@@ -75,6 +75,10 @@ class PatineteElectrico(Vehiculo):
          self.velocidad_maxima_kmh: float = velocidad_maxima_kmh
              
 
+<<<<<<< HEAD
     def conducir(self, distancia_km: float) -> bool:
+=======
+def conducir(self, distancia_km: float) -> bool:
+>>>>>>> 9c60b15ea7fe1b4d76315e69044bb9656216e4c5
         consumo = distancia_km * 0.02
-
+        
