@@ -50,3 +50,28 @@ class Vehiculo:
               self.nivel_bateria = 100.0
         return self.nivel_bateria
 
+class CocheElectrico(Vehiculo):
+    """Subclase que representa un automóvil eléctrico de pasajeros."""
+
+    def __init__(self, matricula: str, modelo: str, capacidad_kwh: float, plazas: int = 5):
+        # 1. Delegamos en la superclase para inicializar los atributos comunes
+        super().__init__(matricula, modelo, capacidad_kwh)
+        # 2. Inicializamos el atributo exclusivo de esta subclase
+        self.plazas: int = plazas
+
+    def obtener_estado(self) -> str:
+        """Sobreescribe obtener_estado() añadiendo las plazas del vehículo."""
+        estado_base = super().obtener_estado()
+        return f"{estado_base} | Plazas: {self.plazas}"
+
+class PatineteElectrico(vehiculo):
+    """Subclase que representa un patinete electrico"""
+    def __init__(self, matricula: str, modelo: str, capacidad_kwh: float, velocidad_maxima_kmh: float = 25.0):
+         # 1. Delegamos en la superclase para inicializar los atributos comunes
+         super().__init__(matricula, modelo, capacidad_kwh)
+          # 2. Inicializamos el atributo exclusivo de esta subclase
+        self.velocidad_maxima_kmh > 25.0:raise ValueError("La velocidad máxima legal en ciudad es 25 km/h.")
+
+    def conducir(self, distancia_km: float) -> bool
+        consumo = distancia_km * 0.02
+
