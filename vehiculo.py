@@ -70,7 +70,10 @@ class PatineteElectrico(vehiculo):
          # 1. Delegamos en la superclase para inicializar los atributos comunes
          super().__init__(matricula, modelo, capacidad_kwh)
           # 2. Inicializamos el atributo exclusivo de esta subclase
-        self.velocidad_maxima_kmh > 25.0:raise ValueError("La velocidad máxima legal en ciudad es 25 km/h.")
+         if velocidad_maxima_kmh > 25.0:
+             raise ValueError("La velocidad máxima legal en ciudad es 25 km/h.")
+         self.velocidad_maxima_kmh: float = velocidad_maxima_kmh
+             
 
     def conducir(self, distancia_km: float) -> bool
         consumo = distancia_km * 0.02
