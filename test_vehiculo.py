@@ -42,6 +42,9 @@ print("--- Comparativa de Consumo: Viaje de 10 km ---")
 coche.conducir(10.0)
 patinete.conducir(10.0)
 
+coche.kilometros_totales(100) #50
+patinete.kilometros_totales(200) #300
+
 print(coche.obtener_estado())
 print(patinete.obtener_estado())
 
