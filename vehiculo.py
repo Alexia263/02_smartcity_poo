@@ -77,4 +77,10 @@ class PatineteElectrico(Vehiculo):
     def conducir(self, distancia_km: float) -> bool:
 
         consumo = distancia_km * 0.02
-        
+        porcentaje_consumido = (consumo / self.capacidad_kwh) * 100.0
+        if self.nivel_bateria >= porcentaje_consumido:
+             self.nivel_bateria -= porcentaje_consumido
+             self.kilometros_totales += distancia_km
+             return True
+        else:
+             return False
