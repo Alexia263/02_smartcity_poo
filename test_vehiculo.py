@@ -16,6 +16,7 @@ print("\n--- Prueba 2: Recarga de prueba en coche1 ---")
 coche1.recargar(10.0)
 print(coche1.obtener_estado())
 
+
 print("\n--- Prueba 3: Intento de sobrecarga (freno en 100%) ---")
 coche1.recargar(100.0)
 print(coche1.obtener_estado()) # Debe marcar exactamente 100.0%
@@ -54,3 +55,7 @@ try:
     print("❌ FALLO: Permitió crear un patinete a más de 25 km/h.")
 except ValueError as err:
     print(f"✅ ÉXITO: Bloqueado correctamente -> {err}")
+
+
+
+
