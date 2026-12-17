@@ -2,7 +2,7 @@ from vehiculo import CocheElectrico, PatineteElectrico
 from simulador import Flota
 
 mi_flota = Flota()
-mi_flota.agregar_vehiculo(CocheElectrico("1111-AAA", "Coche-1", 40.0, plazas=4))
+mi_flota.agregar_vehiculo(CocheElectrico("111-AAA", "Coche-1", 40.0, plazas=4))
 mi_flota.agregar_vehiculo(CocheElectrico("2222-BBB", "Coche-2", 50.0, plazas=5))
 mi_flota.agregar_vehiculo(PatineteElectrico("PAT-01", "Patin-A", 0.5))
 mi_flota.agregar_vehiculo(PatineteElectrico("PAT-02", "Patin-B", 0.6))
