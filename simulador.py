@@ -9,17 +9,17 @@ class Flota:
 
     def agregar_vehiculo(self, vehiculo: Vehiculo) -> None:
         """Añade un vehículo validando que no exista una matrícula duplicada."""
-        for v in self._vehiculos:
+        for v in self. vehiculos:
             if v.matricula == vehiculo.matricula:
                 raise ValueError(f"Ya existe un vehículo con matrícula {vehiculo.matricula}")
-        self._vehiculos.append(vehiculo)
+        self. vehiculos.append(vehiculo)
 
     def simular_jornada(self, distancia_km: float) -> dict:
         """Recorre la flota y simula la conducción polimórfica."""
         total_ok = 0
         total_fallos = 0
         
-        for v in self._vehiculos:
+        for v in self. vehiculos:
             if v.conducir(distancia_km):
                 total_ok += 1
             else:
