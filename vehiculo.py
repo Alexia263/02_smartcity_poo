@@ -49,17 +49,16 @@ class Vehiculo:
     def obtener_estado(self):
         return f"Vehículo: {self.modelo} | Matrícula: {self.matricula} | Batería: {self.nivel_bateria:.1f}% | Total: {self.kilometros_totales} km"
 
-    def recargar(self, energia_kwh: float) -> float:
-        if energia_kwh < 0:
-            raise ValueError("La energía no puede ser negativa.")
+    def recargar(self, porcentaje_recargado):
+     if porcentaje_recargado < 0:
+        raise ValueError("La recarga no puede ser negativa.")
 
-        porcentaje_recargado = (energia_kwh / self.capacidad_kwh) * 100.0
-        self.nivel_bateria += porcentaje_recargado
+     nuevo_nivel = self.nivel_bateria + porcentaje_recargado
 
-        if self.nivel_bateria > 100.0:
-            self.nivel_bateria = 100.0
+     if nuevo_nivel > 100:
+        nuevo_nivel = 100.0
 
-        return self.nivel_bateria
+     self.nivel_bateria = nuevo_nivel
 
 class CocheElectrico(Vehiculo):
     """Subclase que representa un automóvil eléctrico de pasajeros."""
