@@ -20,34 +20,45 @@ class Vehiculo:
 
     @property
     def kilometros_totales(self) -> float:
-        """Getter: Devuelve el porcentaje de batería actual."""
-        return self._kilometros_totales 
+        """Getter: Devuelve los kilómetros totales recorridos."""
+        return self._kilometros_totales
 
-    @kilometros_totales.setter 
+    @kilometros_totales.setter
     def kilometros_totales(self, nuevos_kilometros: float) -> None:
-        """Setter: Valida que el nivel se encuentre siempre en el rango [0.0, 100.0]."""
+        """Valida que los kilómetros no disminuyan ni sean negativos."""
+        if nuevos_kilometros < 0:
+            raise ValueError("Los kilómetros no pueden ser negativos.")
         if nuevos_kilometros < self._kilometros_totales:
             raise ValueError("Los kilómetros no pueden disminuir (fraude de odómetro).")
         self._kilometros_totales = nuevos_kilometros
 
-    def conducir(self, distancia_km: float):
+    def conducir(self, distancia_km: float) -> bool:
+        if distancia_km < 0:
+            raise ValueError("La distancia no puede ser negativa.")
+
         energia_necesaria = distancia_km * 0.15
-        porcentaje_consumido = (energia_necesaria / self.capacidad.kwh) * 100.0
+        porcentaje_consumido = (energia_necesaria / self.capacidad_kwh) * 100.0
+
         if self.nivel_bateria >= porcentaje_consumido:
-             self.nivel_bateria -= porcentaje_consumido
-             self.kilometros_totales += distancia_km
-             return True
+            self.nivel_bateria -= porcentaje_consumido
+            self.kilometros_totales += distancia_km
+            return True
         else:
-             return True
-        
+            return False
+
     def obtener_estado(self):
         return f"Vehículo: {self.modelo} | Matrícula: {self.matricula} | Batería: {self.nivel_bateria:.1f}% | Total: {self.kilometros_totales} km"
 
-    def recargar(self, energia_kwh: float):
+    def recargar(self, energia_kwh: float) -> float:
+        if energia_kwh < 0:
+            raise ValueError("La energía no puede ser negativa.")
+
         porcentaje_recargado = (energia_kwh / self.capacidad_kwh) * 100.0
         self.nivel_bateria += porcentaje_recargado
+
         if self.nivel_bateria > 100.0:
-              self.nivel_bateria = 100.0
+            self.nivel_bateria = 100.0
+
         return self.nivel_bateria
 
 class CocheElectrico(Vehiculo):
@@ -65,24 +76,30 @@ class CocheElectrico(Vehiculo):
         return f"{estado_base} | Plazas: {self.plazas}"
 
 class PatineteElectrico(Vehiculo):
-    """Subclase que representa un patinete electrico"""
+    """Subclase que representa un patinete eléctrico."""
+
     def __init__(self, matricula: str, modelo: str, capacidad_kwh: float, velocidad_maxima_kmh: float = 25.0):
-         # 1. Delegamos en la superclase para inicializar los atributos comunes
-         super().__init__(matricula, modelo, capacidad_kwh)
-          # 2. Inicializamos el atributo exclusivo de esta subclase
-         if velocidad_maxima_kmh > 25.0:
-             raise ValueError("La velocidad máxima legal en ciudad es 25 km/h.")
-         self.velocidad_maxima_kmh: float = velocidad_maxima_kmh
-             
+        super().__init__(matricula, modelo, capacidad_kwh)
+
+        if velocidad_maxima_kmh <= 0 or velocidad_maxima_kmh > 25.0:
+            raise ValueError("La velocidad máxima debe estar entre 0 y 25 km/h.")
+
+        self.velocidad_maxima_kmh: float = velocidad_maxima_kmh
+
     def conducir(self, distancia_km: float) -> bool:
+        """Conduce utilizando el consumo específico del patinete."""
+
+        if distancia_km < 0:
+            raise ValueError("La distancia no puede ser negativa.")
 
         consumo = distancia_km * 0.02
         porcentaje_consumido = (consumo / self.capacidad_kwh) * 100.0
+
         if self.nivel_bateria >= porcentaje_consumido:
-             self.nivel_bateria -= porcentaje_consumido
-             self.kilometros_totales += distancia_km
-             return True
+            self.nivel_bateria -= porcentaje_consumido
+            self.kilometros_totales += distancia_km
+            return True
         else:
-             return False
+            return False
 
 

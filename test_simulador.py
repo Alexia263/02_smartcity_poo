@@ -18,6 +18,6 @@ print(f"Vehículos recargados: {recargados}")
 print("--- PRUEBA DEFENSIVA: MATRÍCULA DUPLICADA ---")
 try:
     mi_flota.agregar_vehiculo(PatineteElectrico("PAT-01", "Patin-Clon", 0.5))
-    print("❌ FALLO: Permitió registrar matrícula repetida.")
+    print("FALLO: Permitió registrar matrícula repetida.")
 except ValueError as err:
-    print(f"✅ ÉXITO: Duplicado bloqueado -> {err}")
+    print(f"ÉXITO: Duplicado bloqueado -> {err}")
