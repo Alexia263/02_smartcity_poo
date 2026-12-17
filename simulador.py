@@ -1,7 +1,7 @@
 from vehiculo import Vehiculo, CocheElectrico, PatineteElectrico
 class Flota:
     def __init__(self):
-        self._vehiculos: list = [
+     self.vehiculos = [
             CocheElectrico("1111-AAA", "Coche-1", 40.0, plazas=4),
             CocheElectrico("2222-BBB", "Coche-2", 50.0, plazas=5),
             PatineteElectrico("PAT-01", "Patin-A", 0.5),
