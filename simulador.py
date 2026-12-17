@@ -1,6 +1,11 @@
-class flota:
-    def __init__(self): 
-        self._vehiculos: list = []
+from vehiculo import Vehiculo, CocheElectrico, PatineteElectrico
+class Flota:
+    def __init__(self):
+        self._vehiculos: list = [
+            CocheElectrico("1111-AAA", "Coche-1", 40.0, plazas=4),
+            CocheElectrico("2222-BBB", "Coche-2", 50.0, plazas=5),
+            PatineteElectrico("PAT-01", "Patin-A", 0.5),
+            PatineteElectrico("PAT-02", "Patin-B", 0.6)]
 
     def agregar_vehiculo(self, vehiculo: Vehiculo) -> None:
         """Añade un vehículo validando que no exista una matrícula duplicada."""
